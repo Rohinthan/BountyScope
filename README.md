@@ -590,7 +590,14 @@ bountyscope mcp --config configs/scope.example.yaml
 
 ## Model Context Protocol (MCP) Integration
 
-BountyScope implements a native Model Context Protocol (MCP) server conforming to JSON-RPC 2.0 specifications via `rmcp`. It enables external AI coding assistants, autonomous security agents, and defensive consoles to query scope boundaries and assessment findings.
+BountyScope implements a native Model Context Protocol (MCP) server conforming to JSON-RPC 2.0 specifications via `rmcp` (`stdio` transport). It enables external AI coding assistants (`Claude Code`, `Claude Desktop`, `Cursor`, `OpenCode`, `neuricodeIDE`) and defensive consoles to verify scope boundaries and query assessment findings without live network dispatch (`openWorldHint: false`).
+
+> **MCP Server Quick-Start & Full Reference:** See [Doc/06_MCP_SERVER_GUIDE.md](Doc/06_MCP_SERVER_GUIDE.md) for client configuration snippets, full JSON Schema tables, `ToolAnnotations`, example `tools/call` payloads, and manual `stdio` handshake verification.
+
+```bash
+# Quick-start: launch native MCP server over stdio
+bountyscope mcp --config configs/scope.example.yaml --db data/example_security_program.db
+```
 
 ### Exposed MCP Tools
 
@@ -715,6 +722,7 @@ Detailed architectural and implementation documentation is available in the [Doc
 - [03_SECURITY_CHECKS.md](Doc/03_SECURITY_CHECKS.md): Check logic for headers, CORS, OpenAPI specs, static asset exemptions, and false-positive filtering.
 - [04_LOCAL_LAB_GUIDE.md](Doc/04_LOCAL_LAB_GUIDE.md): Lab configuration, mock API definitions, and testing workflows.
 - [05_TECHNICAL_REFERENCE.md](Doc/05_TECHNICAL_REFERENCE.md): Consolidated technical reference synthesizing system architecture, canonicalization, persistence, security checks, and CLI ergonomics.
+- [06_MCP_SERVER_GUIDE.md](Doc/06_MCP_SERVER_GUIDE.md): Comprehensive MCP server guide covering `stdio` transport, client configs (`Claude Code`, `Cursor`, `OpenCode`, `neuricodeIDE`), all 8 tool schemas with `ToolAnnotations`, and `stdio` handshake troubleshooting.
 
 ---
 
